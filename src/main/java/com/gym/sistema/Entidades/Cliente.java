@@ -43,12 +43,14 @@ public class Cliente{
     @Column (unique = true)
     private String correo;
 
+    
     private String direccion;
 
 
     @Size (max=15,min=7, message = "El teléfono debe tener entre 7 y 15 caracteres")
     @Pattern (regexp = "^[0-9]+$", message = "El teléfono debe contener solo números")
     private String genero;
+
 
     @Pattern (regexp = "^[0-9]+$", message = "El teléfono debe contener solo números")
     @Size (max=15,min=7, message = "El teléfono debe tener entre 7 y 15 caracteres")
