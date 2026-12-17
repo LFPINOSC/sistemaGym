@@ -5,14 +5,14 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import com.gym.sistema.Entidades.ServicioPlan;
-import com.gym.sistema.Repositorios.PlanServicioRepositorio;
+import com.gym.sistema.Repositorios.ServicioPlanRepositorio;
 
 @Service
 public class ServicioPlanServicio {
 
-    private final PlanServicioRepositorio planServicioRepositorio;
+    private final ServicioPlanRepositorio planServicioRepositorio;
 
-    public ServicioPlanServicio(PlanServicioRepositorio planServicioRepositorio) {
+    public ServicioPlanServicio(ServicioPlanRepositorio planServicioRepositorio) {
         this.planServicioRepositorio = planServicioRepositorio;
     }
 

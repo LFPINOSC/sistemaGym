@@ -48,6 +48,28 @@ public class PlanControlador {
             return ResponseEntity.notFound().build();
         }
     }
+
+    @GetMapping("/{planId}/servicios")
+    public ResponseEntity<List<ServicioPlan>> getServiciosDePlan(@PathVariable Long planId) {
+        return ResponseEntity.ok(planServicio.getServiciosDePlan(planId));
+    }
+
+    @PostMapping("/{planId}/servicios/{servicioId}")
+    public ResponseEntity<ServicioPlan> agregarServicioAPlan(
+            @PathVariable Long planId,
+            @PathVariable Long servicioId) {
+        ServicioPlan servicioPlan = planServicio.agregarServicioAPlan(planId, servicioId);
+        return ResponseEntity.status(201).body(servicioPlan);
+    }
+
+    @DeleteMapping("/{planId}/servicios/{servicioId}")
+    public ResponseEntity<Void> quitarServicioDePlan(
+            @PathVariable Long planId,
+            @PathVariable Long servicioId) {
+        planServicio.quitarServicioDePlan(planId, servicioId);
+        return ResponseEntity.noContent().build();
+    }
+
     @DeleteMapping ("/{id}")
     public ResponseEntity<Void> deletePlan(@PathVariable Long id){
         planServicio.deletePlan(id);
