@@ -10,4 +10,7 @@ import com.gym.sistema.Entidades.Cliente;
 public interface ClienteRepositorio  extends JpaRepository<Cliente, Long> {
     Optional<Cliente> findByCedula(String cedula);
     List<Cliente> findByNombreContainingIgnoreCase(String nombre);
+    boolean existsByCorreo(String correo);
+    boolean existsByEstadoCivil_Id(Long estadoCivilId);
+    boolean existsByGenero_Id(Long generoId);
 }

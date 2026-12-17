@@ -2,13 +2,15 @@ package com.gym.sistema.Entidades;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Past;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
@@ -47,9 +49,13 @@ public class Cliente{
     private String direccion;
 
 
-    @Size (max=15,min=7, message = "El genero debe tener entre 7 y 15 caracteres")
-    @Pattern (regexp = "^[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+$", message = "El genero debe contener solo letras")
-    private String genero;
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "estado_civil_id")
+    private EstadoCivil estadoCivil;
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "genero_id")
+    private Genero genero;
 
 
     @Pattern (regexp = "^[0-9]+$", message = "El teléfono debe contener solo números")

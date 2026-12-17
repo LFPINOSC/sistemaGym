@@ -17,9 +17,12 @@ import com.gym.sistema.Entidades.Plan;
 import com.gym.sistema.Entidades.ServicioPlan;
 import com.gym.sistema.Servicios.PlanServicio;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+
 @Component 
 @RestController
 @RequestMapping("api/plan")
+@SecurityRequirement(name = "bearerAuth")
 public class PlanControlador {
     @Autowired 
     private PlanServicio planServicio;

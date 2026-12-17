@@ -16,8 +16,11 @@ import org.springframework.web.bind.annotation.RestController;
 import com.gym.sistema.Entidades.Servicios;
 import com.gym.sistema.Servicios.ServicioServicio;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+
 @RestController
 @RequestMapping("/api/servicio")
+@SecurityRequirement(name = "bearerAuth")
 public class ServicioControlador {
 
     private final ServicioServicio servicioServicio;

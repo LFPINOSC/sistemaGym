@@ -20,5 +20,5 @@ public class Rol {
     private Long id;
     
     @Enumerated(EnumType.STRING)
-    private NombreRol nombreRol;
+    private NombreRol nombre;
 }
